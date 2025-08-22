@@ -10,13 +10,17 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.Select;
 
+import io.github.bonigarcia.wdm.WebDriverManager;
+
 public class HDFCBank {
 
 	public static void main(String[] args) throws InterruptedException {
 
-		System.setProperty("webdriver.chrome.driver", "E:\\Downloads\\Selenium_tools\\chromedriver-win64 (1)\\chromedriver-win64\\chromedriver.exe");
+		//System.setProperty("webdriver.chrome.driver", "E:\\Downloads\\Selenium_tools\\chromedriver-win64 (1)\\chromedriver-win64\\chromedriver.exe");
 		
-		WebDriver driver = new ChromeDriver();
+		WebDriver driver;
+		WebDriverManager.chromedriver().setup();
+		driver= new ChromeDriver();
 		
 		driver.manage().window().maximize();
 		driver.get("https://near-me.hdfcbank.com/branch-atm-locator/"); //URL
